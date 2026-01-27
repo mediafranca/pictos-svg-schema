@@ -114,13 +114,104 @@ Natural Semantic Metalanguage decomposition.
 
 #### 3.3.4 `concepts`
 
-Array of semantic concepts mapped to SVG groups.
+Array of semantic concepts mapped to SVG groups. Concepts may be **explicit** (with corresponding visual elements) or **implicit** (abstract concepts executed by other entities).
 
 **Each concept requires:**
-- `id`: The ID of the corresponding `<g>` element
+
 - `role`: Semantic role (see §3.4)
 - `label`: Human-readable label
+
+**Additional fields:**
+
+- `id`: The ID of the corresponding `<g>` element (required for explicit concepts, omitted for implicit)
 - `nsmPrime` (optional): Associated NSM prime
+- `implicit` (optional, default `false`): Whether this concept is abstract/not visually represented
+- `performedBy` (optional): For implicit Actions, the ID of the Agent performing the action
+- `note` (optional): Clarifying note about representation or relationships
+
+**See §3.3.4.1 for detailed guidance on explicit vs implicit concepts.**
+
+##### 3.3.4.1 Explicit vs Implicit Concepts
+
+Concepts in the metadata may be **explicit** or **implicit**, depending on whether they have a direct visual representation.
+
+###### Explicit Concepts
+
+Explicit concepts are those with a corresponding SVG `<g>` element. They have a direct visual representation in the pictogram.
+
+- **Must have** an `id` field matching the SVG group's ID
+- **Must have** a corresponding `<g role="group">` element in the SVG
+- Typically include: Agent, Patient, Instrument, Location, Theme, and sometimes Action
+
+Example:
+
+```json
+{
+  "id": "g-person",
+  "role": "Agent",
+  "label": "Person making the bed",
+  "nsmPrime": "SOMEONE"
+}
+```
+
+###### Implicit Concepts
+
+Implicit concepts are abstract notions that do not have a separate visual element. They are typically **Actions** that are performed by an Agent through posture, gesture, or spatial relationship.
+
+- **Must have** `"implicit": true`
+- **Must not** have an `id` field (or should omit it)
+- **Should have** `performedBy` field indicating which explicit concept executes the action
+- Typically include: Action (when performed through body language rather than shown separately)
+
+Example:
+
+```json
+{
+  "role": "Action",
+  "label": "Making (implicit action performed by Agent)",
+  "nsmPrime": "DO",
+  "implicit": true,
+  "performedBy": "g-person",
+  "note": "Action is not a separate visual element; it is executed by the Agent"
+}
+```
+
+###### When to Use Implicit Actions
+
+Use implicit Actions when:
+
+1. The action is inherent in the Agent's posture or gesture
+2. The action would be redundant or visually cluttered if shown separately
+3. The spatial relationship between Agent and Patient conveys the action
+4. The Agent's body parts (arms, legs, hands) are positioned to indicate the action
+
+Example scenario: "Make the bed"
+
+- **Explicit Agent** (`g-person`): Visual representation of the person
+- **Implicit Action** (making): Conveyed through the person's arm reaching towards the bed
+- **Explicit Patient** (`g-bed`): Visual representation of the bed
+
+###### When to Use Explicit Actions
+
+Use explicit Actions (with their own `<g>` element) when:
+
+1. The action has a visual indicator separate from the Agent (e.g., motion lines, arrows)
+2. The action occurs between entities without a clear Agent
+3. The action itself is the primary focus and needs visual emphasis
+
+###### DOM Structure for Implicit Actions
+
+When an Action is implicit, the Agent's SVG group should contain all body parts, including those that convey the action:
+
+```xml
+<g id="g-person" role="group" data-concept="Agent" data-action="making">
+  <circle id="head" />
+  <path id="arm" />  <!-- Conveys the action through position -->
+  <path id="body" />
+</g>
+```
+
+Note the `data-action` attribute on the Agent, which semantically links it to the implicit Action concept.
 
 #### 3.3.5 `accessibility`
 

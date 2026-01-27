@@ -223,6 +223,99 @@ For complex concepts, use nested groups whilst maintaining a top-level group for
 </g>
 ```
 
+### 5.3 Implicit Actions
+
+Actions are not always represented as separate visual elements. When an action is conveyed through an Agent's posture, gesture, or spatial relationship to other entities, it should be marked as **implicit** in the metadata.
+
+#### 5.3.1 When Actions Are Implicit
+
+An Action concept should be implicit when:
+
+1. The action is inherent in the Agent's body position or gesture
+2. The Agent's body parts (arm, hand, leg) indicate the action through their position
+3. A separate visual element for the action would be redundant or visually cluttering
+4. The spatial relationship between Agent and Patient clearly conveys the action
+
+**Example:** "Make the bed"
+
+The action of "making" is implicit because:
+
+- The person's arm reaches towards the bed
+- The body posture indicates engagement with the bed
+- Adding motion lines or a separate "making" symbol would be redundant
+
+#### 5.3.2 Metadata Structure for Implicit Actions
+
+```json
+{
+  "concepts": [
+    {
+      "id": "g-person",
+      "role": "Agent",
+      "label": "Person making the bed",
+      "nsmPrime": "SOMEONE",
+      "note": "The Agent performs the Action through body posture and arm position"
+    },
+    {
+      "role": "Action",
+      "label": "Making (implicit action performed by Agent)",
+      "nsmPrime": "DO",
+      "implicit": true,
+      "performedBy": "g-person",
+      "note": "Action is not a separate visual element; it is executed by the Agent"
+    },
+    {
+      "id": "g-bed",
+      "role": "Patient",
+      "label": "The bed being made",
+      "nsmPrime": "SOMETHING"
+    }
+  ]
+}
+```
+
+Note:
+
+- The Action concept has `"implicit": true`
+- The Action concept has **no `id` field** (no corresponding SVG group)
+- The `performedBy` field links the Action to the Agent that executes it
+
+#### 5.3.3 SVG Structure for Implicit Actions
+
+The Agent's SVG group contains all body parts, including those that convey the action:
+
+```xml
+<g id="g-bed" role="group" data-concept="Patient" ...>
+  <!-- Bed visual elements -->
+</g>
+
+<g id="g-person" role="group" data-concept="Agent" data-action="making" ...>
+  <circle id="head" ... />
+  <path id="arm" ... />   <!-- Positioned to indicate the action -->
+  <path id="body" ... />
+</g>
+```
+
+**Key points:**
+
+- The `data-action="making"` attribute on the Agent group semantically links it to the implicit Action
+- The arm is part of the Agent, not a separate Action group
+- Z-index ordering (head, arm, body) ensures proper visual layering
+
+#### 5.3.4 When Actions Should Be Explicit
+
+Use an explicit Action (with its own `<g id="g-action">`) when:
+
+1. The action has distinct visual indicators (motion lines, arrows, trajectories)
+2. The action involves a tool or instrument shown separately
+3. The action is the primary focus and requires visual emphasis
+4. The action occurs without a clear single Agent
+
+**Example:** "Water is flowing"
+
+- The flowing motion might be shown with explicit motion lines or particle effects
+- In this case, create a separate `<g id="g-action-flowing">` group
+
 ---
 
 ## 6. Integration with `mediafranca/nlu-schema`

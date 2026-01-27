@@ -63,6 +63,15 @@ Structures prioritise clarity, predictability, and semantic richness to assist u
 | **Visual** | `svg > path / circle` | The actual drawing, governed by internal styles (`.f`, `.k`). |
 | **Evaluative** | `metadata > vcsci` | Records the human "seal of approval" for cognitive clarity. |
 
+### Key Features
+
+- **Explicit and Implicit Concepts**: Actions may be explicit (with dedicated SVG groups) or implicit (performed through an Agent's posture)
+- **Semantic Role Mappings**: Agent, Patient, Action, Instrument, Location, and more
+- **NSM Integration**: Maps visual concepts to universal semantic primes
+- **VCSCI Validation**: Human-in-the-loop quality assurance with clarity scoring
+- **Full Accessibility**: ARIA roles, keyboard navigation, high-contrast support, and screen reader compatibility
+- **Platform Independence**: Self-contained SVG files with embedded styles and metadata
+
 ## Repository Structure
 
 ```text
@@ -85,9 +94,15 @@ mediafranca-svg-schema/
 
 ## Quick Start
 
-See [`examples/canonical-bed.svg`](examples/canonical-bed.svg) for a reference implementation.
+See [`examples/canonical.svg`](examples/canonical.svg) for a reference implementation demonstrating:
+
+- Explicit concepts (Agent, Patient) with corresponding SVG groups
+- Implicit Action performed by the Agent through body posture
+- Proper z-index layering for visual depth
+- Complete metadata with NLU analysis and VCSCI validation
 
 Validate your SVG files:
+
 ```bash
 python tools/validator.py your-pictogram.svg
 ```
