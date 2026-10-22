@@ -1,0 +1,162 @@
+{
+  "formatVersion": 1,
+  "product": "@mediafranca/pictos-svg-schema",
+  "version": "2.0.0-draft.1",
+  "mode": "committed",
+  "source": {
+    "repository": "https://github.com/hspencer/pictos-net",
+    "commit": "f0f9fd8a6d02bf64c3b7a35750746471fb801afb",
+    "path": "schemas/pictos-svg-schema",
+    "dirty": false
+  },
+  "contentHash": "53ead33843001120067f9d138973b77db024c6d3b32916e27b424cc3ad27b88f",
+  "files": [
+    {
+      "path": ".github/workflows/validate.yml",
+      "sha256": "6ee271db68e9b267eab4ff22a1eaa1e5f89ab55543b9c02aa14c9cad9dd39468",
+      "size": 566,
+      "executable": false
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "4eff50fbb2e4c7d0e245bab5a94456c14d909d2f1808ef5134b22c9c8cc47c9f",
+      "size": 355,
+      "executable": false
+    },
+    {
+      "path": "FROZEN_RELEASES.json",
+      "sha256": "8003dd08dfe53843a7b131dc2767b7e8536e528841713d08899d8638d5a55360",
+      "size": 282,
+      "executable": false
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "b104ba20d51a980a97004f3c0665637cbe8b566964b19db8e1960140114ef32e",
+      "size": 771,
+      "executable": false
+    },
+    {
+      "path": "README.md",
+      "sha256": "df75127213ecafae80e76b9e8e2cd4c4b999d90d9d1017be6891b79e8ebb8775",
+      "size": 6653,
+      "executable": false
+    },
+    {
+      "path": "docs/accessibility.md",
+      "sha256": "8bf502c0b998785175949aedae643bbbbf143248f2a227d32569f8b388886c9b",
+      "size": 13625,
+      "executable": false
+    },
+    {
+      "path": "docs/nlu-mapping.md",
+      "sha256": "73ea13f6759969eea02311e5644ea20ef5b640f6b74a24752c08b994bc8bfac2",
+      "size": 15086,
+      "executable": false
+    },
+    {
+      "path": "docs/specification.md",
+      "sha256": "96d626c5d29ea455bf4ac89378f2c652fe05548e4d0dfe26da10f9ee4169a72f",
+      "size": 13914,
+      "executable": false
+    },
+    {
+      "path": "examples/canonical.svg",
+      "sha256": "0ee777736dd2591f1925a86a45fe8805d7162b42dbc7ca64b06a01dba92051f9",
+      "size": 6369,
+      "executable": false
+    },
+    {
+      "path": "examples/v2example.svg",
+      "sha256": "ad9fd881d5ead20cafb3f4eb284362102ee6ed6d705c106a56cdfa4a8999d9af",
+      "size": 1721,
+      "executable": false
+    },
+    {
+      "path": "index.js",
+      "sha256": "e36319e36fd47c79c10bc0bb158d6927b600984911c0f4b19c968c6cfeb8fa17",
+      "size": 12537,
+      "executable": false
+    },
+    {
+      "path": "metadata-2.0.0-draft.1.schema.json",
+      "sha256": "6857927aac629fcac5421e526f235557e0b1b5f8c731a5591cd4ed086f7d8693",
+      "size": 18008,
+      "executable": false
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "7ec19bb2738975ab9ee238f61bf20e5c2acd7657ef22c02988fe95916adeaad9",
+      "size": 3338,
+      "executable": false
+    },
+    {
+      "path": "package.json",
+      "sha256": "20d56897b5257ecf488dd6d6526e537489f188ab3b2bcef2659ec98efba08c66",
+      "size": 766,
+      "executable": false
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "3725be05a5070bd31198d8f9af0698f0a1d09af4c57b85d206c879adcdaab7b4",
+      "size": 110,
+      "executable": false
+    },
+    {
+      "path": "schemas/metadata.schema.json",
+      "sha256": "6252c7e96a354dca31e6043799fac1e21ea362d96d9ce1a442f60ed71b3c593b",
+      "size": 8919,
+      "executable": false
+    },
+    {
+      "path": "schemas/styles.css",
+      "sha256": "b0c4874a1d180b1fe463d9aed722299b22e81cdad0c05b20c8d7edd2434e5b6c",
+      "size": 3375,
+      "executable": false
+    },
+    {
+      "path": "scripts/build-validators.js",
+      "sha256": "8397ebef42151a6520e7b4cf5cda1fda42eed6bb72c5995633722c09d1388be3",
+      "size": 390,
+      "executable": false
+    },
+    {
+      "path": "scripts/standalone-code.js",
+      "sha256": "4811c66435a848a166263f98db2a1e88c0a1010c46a7d259abbad003f5c62711",
+      "size": 2574,
+      "executable": false
+    },
+    {
+      "path": "scripts/sync-contracts.js",
+      "sha256": "4b4b3b4435161083c3d5f1f81cd384f070a4cbb1b89751ffdff2d9e4675d0e99",
+      "size": 836,
+      "executable": false
+    },
+    {
+      "path": "scripts/validate-svg.js",
+      "sha256": "c4e41d8168b3e819d8c7391b8717c69408287cbaa91959648a2fdfdae608f861",
+      "size": 430,
+      "executable": false
+    },
+    {
+      "path": "tests/contracts.test.mjs",
+      "sha256": "44839cf5c1de9fd15b7e00784bf288b18b45cfbb7d34dad23fc90bb0038e2874",
+      "size": 5555,
+      "executable": false
+    },
+    {
+      "path": "tools/validator.py",
+      "sha256": "831081f384f0db7e9393c574b743e5e620a7b1432d1ee436ecc740914a028a10",
+      "size": 16693,
+      "executable": true
+    },
+    {
+      "path": "validators.js",
+      "sha256": "38a0c7c7c7d3456c23e1d832a9a9db4c32a03501cbc63d19c68419c7f7cf3fe7",
+      "size": 149202,
+      "executable": false
+    }
+  ],
+  "validation": "not-run",
+  "release": false,
+  "publication": "requires-separate-approval"
+}
