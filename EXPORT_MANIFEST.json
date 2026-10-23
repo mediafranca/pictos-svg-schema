@@ -5,11 +5,11 @@
   "mode": "committed",
   "source": {
     "repository": "https://github.com/hspencer/pictos-net",
-    "commit": "f0f9fd8a6d02bf64c3b7a35750746471fb801afb",
+    "commit": "12693bc0dfde0d1e02eccb0800f0af188c6fae50",
     "path": "schemas/pictos-svg-schema",
     "dirty": false
   },
-  "contentHash": "53ead33843001120067f9d138973b77db024c6d3b32916e27b424cc3ad27b88f",
+  "contentHash": "a3a345c33e4ee6beccc8b477f430c34289510bc2af87c56f19c9e4b6f84e5d0f",
   "files": [
     {
       "path": ".github/workflows/validate.yml",
@@ -73,8 +73,8 @@
     },
     {
       "path": "index.js",
-      "sha256": "e36319e36fd47c79c10bc0bb158d6927b600984911c0f4b19c968c6cfeb8fa17",
-      "size": 12537,
+      "sha256": "2af12741dea8c5703e6b71dcc9db20656cbcef74713ae88c5c7b68eabb3a8bd1",
+      "size": 13317,
       "executable": false
     },
     {
@@ -139,8 +139,8 @@
     },
     {
       "path": "tests/contracts.test.mjs",
-      "sha256": "44839cf5c1de9fd15b7e00784bf288b18b45cfbb7d34dad23fc90bb0038e2874",
-      "size": 5555,
+      "sha256": "ca93e7a8a504faf1b7999957d4a8e6acfc9eb88b470a4982e78eb14ea4de91a5",
+      "size": 6452,
       "executable": false
     },
     {
