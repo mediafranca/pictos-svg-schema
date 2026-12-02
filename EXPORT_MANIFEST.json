@@ -5,11 +5,11 @@
   "mode": "committed",
   "source": {
     "repository": "https://github.com/hspencer/pictos-net",
-    "commit": "12693bc0dfde0d1e02eccb0800f0af188c6fae50",
+    "commit": "37159c7be13255080f9aa154ac2197a4c5af33c2",
     "path": "schemas/pictos-svg-schema",
     "dirty": false
   },
-  "contentHash": "a3a345c33e4ee6beccc8b477f430c34289510bc2af87c56f19c9e4b6f84e5d0f",
+  "contentHash": "c771bbcb7c89418692b9e423596adc6270126d764a438a2ccf62992dae5faa92",
   "files": [
     {
       "path": ".github/workflows/validate.yml",
@@ -37,8 +37,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "df75127213ecafae80e76b9e8e2cd4c4b999d90d9d1017be6891b79e8ebb8775",
-      "size": 6653,
+      "sha256": "360f7d66f6b59b7a410719c9f129bbe51c476f047d8e67e7a708d30dd6bf9bdc",
+      "size": 8345,
       "executable": false
     },
     {
